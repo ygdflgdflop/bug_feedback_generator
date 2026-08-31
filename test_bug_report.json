@@ -1,0 +1,24 @@
+{
+    "bug_id": "BUG-ATTACHMENT-TEST",
+    "description": "Application crashes with null pointer on form submission",
+    "steps_to_reproduce": [
+        "Navigate to the signup page",
+        "Leave password field empty",
+        "Click create account"
+    ],
+    "environment": {
+        "os": "Windows 11",
+        "runtime": "Node.js v18",
+        "app_version": "3.0.0"
+    },
+    "attachments": {
+        "stack_trace": "TypeError: Cannot read property 'size' of undefined",
+        "relevant_files": [
+            {
+                "path": "src/services/auth-service.js",
+                "content": "module.exports = {\n  validateForm: function(formData) {\n    if (!formData.email) {\n      throw new Error('Email required');\n    }\n    // null pointer occurs here\n    userForm = JSON.parse(formData);\n    userForm.email = 'test@example.com';\n  }\n}",
+                "language": "javascript"
+            }
+        ]
+    }
+}
